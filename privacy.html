@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy · daygic</title>
+  <meta name="description" content="How daygic handles your data: local-first processing, encrypted storage, consent for other people's details, and Google user data under the Limited Use requirements.">
+  <link rel="icon" href="assets/daygic-symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/daygic-symbol.svg" alt="">daygic</a>
+      <nav class="site" aria-label="Main">
+        <a href="./">Home</a>
+        <a href="./#plan">Plan</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap doc">
+      <h1>Privacy policy</h1>
+      <p class="lead">Last updated: 29 November 2026</p>
+
+      <div class="note">
+        <strong>In short:</strong> daygic runs on your own PC. Audio, transcripts and memory stay on that PC, in an encrypted database. We do not run servers that receive your data, we do not sell data, and we do not share it with third parties. If you connect a Google account, daygic uses Google data only to carry out the actions you approve, and follows the Google API Services User Data Policy, including the Limited Use requirements.
+      </div>
+
+      <h2 id="who">1. Who we are</h2>
+      <p>daygic is a desktop application developed by Talogic ("we", "us"). This policy covers the daygic desktop app, its optional Google integrations, and this website. For questions, open an issue at <a href="https://github.com/talogic-automation/daygic-public/issues">github.com/talogic-automation/daygic-public/issues</a>.</p>
+
+      <h2 id="local">2. Local-first processing</h2>
+      <p>daygic does its work on the PC where it is installed:</p>
+      <ul>
+        <li><strong>Speech recognition</strong> runs locally with Whisper.</li>
+        <li><strong>Speaker recognition</strong> runs locally. daygic stores voice patterns (numbers that describe a voice), not voice recordings, to recognise the enrolled user and to group other voices in a conversation.</li>
+        <li><strong>The language model</strong> runs locally, through Ollama or a bundled llama.cpp runtime, with open models such as Qwen3. It reads transcripts to find tasks, events, decisions and notes, and to write the morning briefing.</li>
+      </ul>
+      <p>No audio, transcripts, facts or briefings are sent to us or to a cloud AI service. The only network traffic that daygic itself makes is: downloads of a model file when you choose one (checked with SHA-256), and, if you turn them on, calls to the Google APIs described in <a href="#google">section 6</a>.</p>
+
+      <h2 id="data">3. What daygic stores on your PC</h2>
+      <table>
+        <thead><tr><th>Data</th><th>Why</th><th>How long</th></tr></thead>
+        <tbody>
+          <tr><td>Audio segments from the wearable or microphone</td><td>To transcribe them</td><td>Set by the keep-audio setting. Automatic clean-up of audio is still being built; until then, audio files stay in the app's data folder on your PC</td></tr>
+          <tr><td>Transcripts</td><td>To find facts and to show the Timeline</td><td>7 days by default (you can change this)</td></tr>
+          <tr><td>Facts: tasks, waits, events, ideas, decisions, notes about people, with links to their source lines</td><td>Your to-do list, the briefing and the People screen</td><td>Until done, dismissed, or forgotten by the forgetting rules (14 to 365 days of no use, by importance)</td></tr>
+          <tr><td>Voice patterns of the enrolled user and of unknown voices</td><td>To know who spoke and to accept voice commands only from the user</td><td>Until you delete them</td></tr>
+          <tr><td>Contact details (phone numbers, email addresses, addresses, amounts of money)</td><td>To use them in approved actions</td><td>Only for the user and for people who consented (see <a href="#others">section 5</a>)</td></tr>
+          <tr><td>Outbox actions and their history</td><td>Approval, retries, audit and undo</td><td>Until you delete them</td></tr>
+          <tr><td>Settings</td><td>To run the app</td><td>Until you uninstall</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Forget today</strong> deletes today's transcripts, the facts heard only today, today's contact details, today's briefing, and dismisses actions proposed today that have not run.</p>
+
+      <h2 id="security">4. How the data is protected</h2>
+      <ul>
+        <li>The whole database is encrypted with <strong>SQLCipher</strong> (AES-256 with HMAC page authentication), including its write-ahead log.</li>
+        <li>Its 256-bit key is kept in the <strong>Windows Credential Manager</strong> of your Windows account, not in the data folder. A copy of the data folder alone cannot be opened.</li>
+        <li>Contact details are sealed a second time in a separate <strong>vault</strong> with AES-256-GCM and their own key, also in the Credential Manager. The People screen shows them only when you ask.</li>
+        <li>Google sign-in tokens are kept in the Credential Manager. They are never written to the database or to logs.</li>
+        <li>The <strong>Review queue</strong> holds facts that the model is not sure about (confidence below 0.8 by default), so that you decide whether to keep them.</li>
+      </ul>
+
+      <h2 id="others">5. Other people's information</h2>
+      <p>daygic can hear other people who talk with the user. We designed it to keep as little about them as possible:</p>
+      <ul>
+        <li>Memory keeps short facts written by the model, never quotes of what people said.</li>
+        <li>Other people's personal details (phone numbers, email addresses, addresses, money) are kept only when that person has <strong>consented</strong> or enrolled. For anyone else, the detail is dropped and only the fact is kept (for example "send Ana the report", without Ana's address).</li>
+        <li>Unknown voices are stored only as voice patterns, without a name, until the user names them.</li>
+        <li>Voice commands and voice approval work only in the enrolled user's voice.</li>
+      </ul>
+      <p>If you use daygic, you are responsible for telling the people around you that you use it, and for following the recording and consent laws where you are.</p>
+
+      <h2 id="google">6. Google user data</h2>
+      <p>daygic has optional integrations with Google Tasks, Google Calendar and Gmail. They are off by default. When you turn one on, daygic opens Google's sign-in page in your browser (OAuth 2.0 with PKCE and a local loopback redirect). You see the exact permissions there and can refuse them.</p>
+
+      <h3>What daygic asks for and why</h3>
+      <table>
+        <thead><tr><th>Integration</th><th>Permission</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td>Google Tasks</td><td>Create and edit your tasks</td><td>Add a to-do you approved, mark it done, or undo it</td></tr>
+          <tr><td>Google Calendar</td><td>Create and edit events; see free/busy</td><td>Create an event you approved, check that it does not clash, or undo it</td></tr>
+          <tr><td>Gmail</td><td>Create drafts (compose)</td><td>Write a draft you approved. daygic never sends email; you send the draft from Gmail yourself</td></tr>
+        </tbody>
+      </table>
+      <p>daygic does not read your inbox, your email messages or your calendar contents, except free/busy times to check for clashes.</p>
+
+      <h3>How actions are approved</h3>
+      <p>Every action goes through the <strong>Outbox</strong> in the app. For each kind of action you choose:</p>
+      <ul>
+        <li><strong>Always ask</strong> (the default): you approve each action.</li>
+        <li><strong>Ask when unsure</strong>: the action runs alone only when its source facts are at least 0.8 sure and the integration validates it.</li>
+        <li><strong>Run automatically</strong>: the action runs alone, you get a notification, and you can undo it from the history.</li>
+      </ul>
+      <p>A daily limit (20 by default) applies to each kind of action. The app warns before you let actions that involve other people (an event with guests, an email draft) run automatically. A spoken override, only in the enrolled user's voice, can approve or hold one single action; it never changes the saved setting, and the history marks it as a voice override.</p>
+
+      <h3>What Google receives</h3>
+      <p>Only the content of an approved action: a to-do's title and due date, an event's fields, or a draft's recipient, subject and body. Transcripts, memory and the vault are never sent to Google.</p>
+
+      <h3>Where Google data is stored</h3>
+      <p>Access and refresh tokens stay on your PC in the Windows Credential Manager. The ids and links of the items daygic created are kept in the encrypted database, for undo and history. Google data is not sent to Talogic or to anyone else; we do not operate a server that receives it.</p>
+
+      <h3 id="limited-use">Limited Use</h3>
+      <p>daygic's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. In particular:</p>
+      <ul>
+        <li>daygic uses Google user data only to provide the features you can see in the app: creating, completing and undoing tasks, events and drafts that you approved, and checking free/busy times.</li>
+        <li>daygic does not transfer Google user data to others, except as needed to provide those features, to comply with the law, or as part of a merger or acquisition with your consent.</li>
+        <li>daygic does not use Google user data for advertising, and does not sell it.</li>
+        <li>No person reads your Google user data, unless you give consent for specific data, it is needed for security, or the law requires it.</li>
+        <li>daygic does not use Google user data to train AI or machine-learning models.</li>
+      </ul>
+
+      <h3>Disconnecting</h3>
+      <p>Turning an integration off in Settings &gt; Integrations deletes its token from your PC and revokes it at Google. You can also remove daygic's access at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+
+      <h2 id="sharing">7. Sharing and selling</h2>
+      <p>We do not sell personal data. We do not share it with third parties, advertisers or data brokers. daygic has no analytics, telemetry or crash reporting that sends data to us.</p>
+
+      <h2 id="website">8. This website</h2>
+      <p>This website is a static site hosted on GitHub Pages. It sets no cookies, has no analytics, and loads no third-party scripts or fonts. GitHub, as the host, may log visitors' IP addresses for security; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+
+      <h2 id="rights">9. Your choices and rights</h2>
+      <ul>
+        <li>All your daygic data is on your PC. You can see it in the app, delete facts, people and actions, use Forget today, or uninstall the app and delete its data folder and its Credential Manager entries (<code>daygic</code>).</li>
+        <li>You can disconnect Google at any time (see <a href="#google">section 6</a>).</li>
+        <li>Because we do not hold your data, we cannot see, export or delete it for you. For any question, open an issue at the address in <a href="#who">section 1</a>.</li>
+      </ul>
+
+      <h2 id="children">10. Children</h2>
+      <p>daygic is not meant for children under 16.</p>
+
+      <h2 id="changes">11. Changes</h2>
+      <p>We will update this page when daygic's data handling changes, and change the date at the top. The history of this page is public in its <a href="https://github.com/talogic-automation/daygic-public/commits/main/privacy.html">GitHub repository</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>daygic is a product of Talogic.</span>
+      <span><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a> · <a href="https://github.com/talogic-automation/daygic-public/issues">Contact</a></span>
+    </div>
+  </footer>
+</body>
+</html>

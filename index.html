@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>daygic: a private, local-first memory for your day</title>
+  <meta name="description" content="daygic listens through a small wearable, transcribes speech on your own PC, and turns the day into a short briefing and a to-do list. No audio and no transcripts leave the PC.">
+  <link rel="icon" href="assets/daygic-symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/daygic-symbol.svg" alt="">daygic</a>
+      <nav class="site" aria-label="Main">
+        <a href="./" aria-current="page">Home</a>
+        <a href="#plan">Plan</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <div>
+          <span class="pill">In development by Talogic</span>
+          <h1>Remember what was said, not the recordings.</h1>
+          <p class="lead">daygic is a voice assistant for your day. A small wearable records speech. Your own PC transcribes it, finds who spoke, and keeps only the useful knowledge: tasks, events, decisions and notes. Each morning you get a short briefing and your to-do list.</p>
+        </div>
+        <img src="assets/daygic-symbol.svg" alt="The daygic flower symbol">
+      </section>
+
+      <h2>Local-first by design</h2>
+      <p>daygic does its work on your PC. Speech recognition and the language model run locally, and the data is kept in an encrypted database on that PC. No audio and no transcripts are sent to a cloud service.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Local transcription</h3>
+          <p>Speech becomes text with Whisper, on your own graphics card. daygic recognises your enrolled voice and groups the other voices in a conversation.</p>
+        </div>
+        <div class="card">
+          <h3>Local language model</h3>
+          <p>An open model (Qwen3, through Ollama or a bundled llama.cpp runtime) reads the day. It runs at night or when you are away, so it does not slow down listening.</p>
+        </div>
+        <div class="card">
+          <h3>Knowledge, not conversations</h3>
+          <p>daygic keeps short facts with their sources, never quotes. Transcripts are deleted after 7 days by default. "Forget today" removes everything from today.</p>
+        </div>
+        <div class="card">
+          <h3>Encrypted at rest</h3>
+          <p>The whole database is encrypted with SQLCipher (AES-256). The key is kept in the Windows Credential Manager, not next to the file.</p>
+        </div>
+        <div class="card">
+          <h3>You stay in control</h3>
+          <p>Facts the model is unsure about wait in a Review queue. Other people's contact details are kept only with their consent.</p>
+        </div>
+        <div class="card">
+          <h3>Voice commands</h3>
+          <p>Say "daygic, remind me in 20 minutes to call Dave" or "daygic, note this". Commands work in English and Portuguese, and only in your own voice.</p>
+        </div>
+      </div>
+
+      <h2>How a day works</h2>
+      <ol>
+        <li><strong>Listen.</strong> The wearable records speech in short segments and hands them to the PC.</li>
+        <li><strong>Transcribe.</strong> The PC turns each segment into text and marks who spoke.</li>
+        <li><strong>Remember.</strong> At night, the local model extracts tasks, events, waits, ideas, decisions and notes about people. Each fact links to the lines it came from.</li>
+        <li><strong>Brief.</strong> In the morning, daygic writes a short briefing from those facts only.</li>
+        <li><strong>Act, with approval.</strong> Soon, daygic can add a to-do, create a calendar event or write an email draft for you. Each action waits in an Outbox until you approve it.</li>
+      </ol>
+
+      <h2 id="plan">The plan</h2>
+      <p>daygic is in active development. This is where it stands and what comes next.</p>
+      <ul class="roadmap">
+        <li class="done"><span class="state">Done</span><br><strong>Foundations.</strong> The workspace, the recording contract between the device and the PC, and the architecture decisions.</li>
+        <li class="done"><span class="state">Done</span><br><strong>Desktop app.</strong> A Windows tray app with Today, Timeline, To-dos, People, Review, Device and Settings screens.</li>
+        <li class="done"><span class="state">Done</span><br><strong>Listening and voices.</strong> Local transcription, voice enrolment, speakers matched across a conversation, and a simulated device that uses the PC microphone.</li>
+        <li class="done"><span class="state">Done</span><br><strong>Memory and briefing.</strong> Facts with sources, a review queue, forgetting rules, a sealed vault for contact details, the night run and the morning briefing.</li>
+        <li class="done"><span class="state">Done</span><br><strong>Encryption and voice commands.</strong> The whole database encrypted with SQLCipher; spoken commands in English and Portuguese.</li>
+        <li class="now"><span class="state">In progress</span><br><strong>Actions and the Outbox.</strong> A plugin system for actions in other apps, with approval per kind of action, a daily limit, history and undo.</li>
+        <li><span class="state">Next</span><br><strong>Google integrations.</strong> Google Tasks (add and complete to-dos), Google Calendar (create events and check for clashes) and Gmail (create drafts only; daygic never sends email in this version).</li>
+        <li><span class="state">Later</span><br><strong>The wearable.</strong> A small ESP32-S3 device that records through the day, with pause during calls and audio clean-up.</li>
+        <li><span class="state">Later</span><br><strong>More plugins.</strong> Plugins from outside, run over MCP with a clear permission list. They get only the action, never your memory or transcripts.</li>
+      </ul>
+
+      <h2>Google integrations</h2>
+      <p>The Google integrations are optional and off by default. When you turn one on, daygic opens Google's own sign-in page in your browser and asks only for the permissions that integration needs. The access token stays on your PC. Google receives only what an action needs, such as the title of a to-do, the fields of an event, or the recipient, subject and body of a draft. Read the <a href="privacy.html#google">privacy policy</a> for details.</p>
+
+      <div class="note">
+        <strong>Who can use daygic?</strong> daygic is not yet available to the public. It is used by its developer while it is built. This page will say when that changes.
+      </div>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>daygic is a product of Talogic.</span>
+      <span><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a> · <a href="https://github.com/talogic-automation/daygic-public/issues">Contact</a></span>
+    </div>
+  </footer>
+</body>
+</html>
