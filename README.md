@@ -2,9 +2,9 @@
 
 The public website of daygic: the home page, the plan, the privacy policy and the terms of use. GitHub Pages serves it from the root of `main`.
 
-- Home: https://talogic-automation.github.io/daygic-public/
-- Privacy policy: https://talogic-automation.github.io/daygic-public/privacy.html
-- Terms of use: https://talogic-automation.github.io/daygic-public/terms.html
+- Home: https://verogic.github.io/daygic-public/
+- Privacy policy: https://verogic.github.io/daygic-public/privacy.html
+- Terms of use: https://verogic.github.io/daygic-public/terms.html
 
 The Google OAuth consent screen of the daygic app links to these pages.
 
@@ -16,7 +16,7 @@ The Google OAuth consent screen of the daygic app links to these pages.
 | `privacy.html` | Privacy policy, with the Google API Limited Use statement |
 | `terms.html` | Terms of use |
 | `404.html` | Not-found page |
-| `assets/site.css` | Styles (Talogic design system: daygic amber, DM Sans and Inter) |
+| `assets/site.css` | Styles (Verogic design system: daygic amber, DM Sans and Inter) |
 | `assets/fonts/` | Self-hosted fonts (SIL Open Font License), so the site makes no third-party requests |
 
 ## Changing the site
